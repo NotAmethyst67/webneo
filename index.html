@@ -248,16 +248,7 @@ nav .wrap,footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,40px)}
 <h2 class="big rv-h">Download</h2>
 <div class="panel rv">
 
-<div class="lock" id="locked">
-<span class="mark" role="img" aria-label="NEO"></span>
-<div>
-<h3>Not released yet</h3>
-<p>NEO is in closed beta. The public download opens after launch. Beta testers can unlock the build with their tester ID.</p>
-<button class="btn pri" id="open">I’m a beta tester</button>
-</div>
-</div>
-
-<div class="meta" id="meta">
+<div class="meta show" id="meta">
 <div class="head">
 <span class="mark appicon" role="img" aria-label="NEO app icon"></span>
 <div>
@@ -323,17 +314,16 @@ var tick=false;function sweep(){tick=false;targets.forEach(function(t){if(!t.cla
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sweep)}},{passive:true});
 window.addEventListener("load",sweep);sweep();
 /* beta gate */
-function unlock(){
- $("locked").style.display="none";$("meta").classList.add("show");
- [].forEach.call(document.querySelectorAll("#meta .facts div"),function(d,i){d.style.animation="pop .7s cubic-bezier(.2,.8,.2,1) "+(0.3+i*0.07)+"s backwards"});
-}
-try{if(sessionStorage.getItem("neo-beta")==="1")unlock()}catch(e){}
+var unlocked=false;
+try{if(sessionStorage.getItem("neo-beta")==="1")unlocked=true}catch(e){}
 function open(){modal.classList.add("open");err.textContent="";code.value="";code.focus()}
 function close(){modal.classList.remove("open")}
 function check(){
  if(code.value.trim().toUpperCase()===CODE){
+  unlocked=true;
   try{sessionStorage.setItem("neo-beta","1")}catch(e){}
-  close();unlock();$("download").scrollIntoView();
+  close();
+  startDownload();
  }else{
   err.textContent="Wrong ID. Check the code and try again.";
   var b=$("box");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
@@ -426,8 +416,7 @@ function loadRelease(){
  });
 }
 loadRelease().catch(function(){});
-dl.addEventListener("click",function(e){
- e.preventDefault();
+function startDownload(){
  if(dlBusy)return;
  dlBusy=true;
  var orig=dl.textContent;
@@ -446,8 +435,13 @@ dl.addEventListener("click",function(e){
   dlBusy=false;
   dl.textContent=orig;
  });
+}
+dl.addEventListener("click",function(e){
+ e.preventDefault();
+ if(!unlocked){open();return}
+ startDownload();
 });
-$("open").onclick=open;$("cancel").onclick=close;$("go").onclick=check;
+$("cancel").onclick=close;$("go").onclick=check;
 code.addEventListener("keydown",function(e){if(e.key==="Enter")check()});
 code.addEventListener("input",function(e){
  var raw=code.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);

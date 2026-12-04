@@ -96,22 +96,6 @@ h2.big{font-size:clamp(54px,9vw,120px);margin-bottom:36px}
 .chaos.in .msg{animation:pop .45s var(--e) backwards}
 .side.clear{box-shadow:12px 12px 0 var(--w)}
 .side.clear .item{margin-bottom:16px}
-/* trailer — spacing follows the Plan section */
-.trailer-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-bottom:0}
-.trailer-copy h2.big{margin-bottom:36px}
-.trailer-copy p{max-width:34em;color:var(--g);margin:-8px 0 40px}
-.trailer-frame{position:relative;width:fit-content;max-width:100%;margin-inline:auto;border:var(--b) solid var(--w);background:#000;padding:0;overflow:hidden;line-height:0}
-.trailer-frame video{display:block;width:min(420px,calc(100vw - 48px));max-height:78vh;aspect-ratio:9/16;object-fit:contain;background:#000;cursor:pointer}
-.trailer-controls{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:34px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92));opacity:1;transition:opacity .2s;line-height:1}
-.trailer-frame:not(:hover):not(:focus-within) .trailer-controls{opacity:.88}
-.trailer-controls button{display:grid;place-items:center;min-width:34px;height:34px;padding:0 7px;border:2px solid #fff;background:#000;color:#fff;font:700 14px 'Familjen Grotesk',sans-serif;cursor:pointer}
-.trailer-controls button:hover,.trailer-controls button:focus-visible{background:#fff;color:#000}
-.trailer-controls .time{color:#fff;font:700 12px 'Familjen Grotesk',sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.trailer-controls input[type=range]{min-width:0;flex:1;accent-color:#fff;cursor:pointer}
-.trailer-frame .big-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:3px solid #fff;border-radius:50%;background:rgba(0,0,0,.72);color:#fff;font-size:24px;display:grid;place-items:center;cursor:pointer;line-height:1}
-.trailer-frame.playing .big-play{opacity:0;pointer-events:none}
-.trailer-frame:hover .big-play,.trailer-frame:focus-within .big-play{opacity:1}
-@media(max-width:860px){.trailer-frame video{max-height:70vh}.trailer-controls{gap:6px;padding:30px 8px 8px}.trailer-controls button{min-width:30px;height:30px}.trailer-controls .time{font-size:11px}.trailer-frame .big-play{width:54px;height:54px}}
 /* feature rows */
 .rows{border-top:2px solid var(--g)}
 .row{position:relative;display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;padding:28px 0;border-bottom:2px solid var(--g)}
@@ -207,7 +191,7 @@ nav .wrap,footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,40px)}
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top" aria-label="NEO home"><span class="mark"></span></a>
-<div class="links"><a class="t" href="#chaos">Why NEO</a><a class="t" href="#features">Features</a><a class="t" href="#trailer">Trailer</a><a class="t" href="#future">Plan</a><a class="btn" href="#download">Download</a></div>
+<div class="links"><a class="t" href="#chaos">Why NEO</a><a class="t" href="#features">Features</a><a class="t" href="#future">Plan</a><a class="btn" href="#download">Download</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -223,29 +207,6 @@ nav .wrap,footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,40px)}
 <div class="item"><small>School notice</small><b>Library closed on Saturday</b></div>
 </div>
 </div></header>
-
-
-<section id="trailer"><div class="wrap">
-<div class="trailer-copy rv">
-<h2 class="big rv-h">See NEO<br>in action</h2>
-<p>A quick look at NEO. Less chaos. More clarity.</p>
-</div>
-<div class="trailer-frame rv" id="neoPlayer">
-<video id="neoVideo" playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback aria-label="NEO promotional video">
-<source src="neo-vertical.mp4" type="video/mp4">
-Your browser does not support HTML video.
-</video>
-<button class="big-play" id="neoBigPlay" type="button" aria-label="Play video">▶</button>
-<div class="trailer-controls" aria-label="Video controls">
-<button id="neoPlay" type="button" aria-label="Play video">▶</button>
-<span class="time" id="neoCurrent">0:00</span>
-<input id="neoSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video position">
-<span class="time" id="neoDuration">0:00</span>
-<button id="neoMute" type="button" aria-label="Mute video">VOL</button>
-<button id="neoFull" type="button" aria-label="Enter fullscreen">⛶</button>
-</div>
-</div>
-</div></section>
 
 <section id="chaos"><div class="wrap">
 <h2 class="big rv-h">Group chat<br>vs NEO</h2>
@@ -350,18 +311,6 @@ var CODE="NEO-ABT";
 var $=function(i){return document.getElementById(i)};
 document.documentElement.classList.add("js");
 var modal=$("modal"),code=$("code"),err=$("err");
-/* custom trailer player: hide native download controls; browser-level saving cannot be fully prevented */
-var player=$("neoPlayer"),video=$("neoVideo"),playBtn=$("neoPlay"),bigPlay=$("neoBigPlay"),seek=$("neoSeek"),current=$("neoCurrent"),duration=$("neoDuration"),muteBtn=$("neoMute"),fullBtn=$("neoFull");
-function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
-function syncPlay(){var playing=!video.paused&&!video.ended;player.classList.toggle("playing",playing);playBtn.textContent=playing?"Ⅱ":"▶";playBtn.setAttribute("aria-label",playing?"Pause video":"Play video");bigPlay.textContent=playing?"Ⅱ":"▶";bigPlay.setAttribute("aria-label",playing?"Pause video":"Play video")}
-function togglePlay(){if(video.paused){var p=video.play();if(p&&p.catch)p.catch(function(){})}else video.pause()}
-playBtn.addEventListener("click",togglePlay);bigPlay.addEventListener("click",togglePlay);video.addEventListener("click",togglePlay);video.addEventListener("play",syncPlay);video.addEventListener("pause",syncPlay);video.addEventListener("ended",syncPlay);
-video.addEventListener("loadedmetadata",function(){duration.textContent=fmt(video.duration)});
-video.addEventListener("timeupdate",function(){current.textContent=fmt(video.currentTime);if(isFinite(video.duration)&&video.duration>0)seek.value=Math.round(video.currentTime/video.duration*1000)});
-seek.addEventListener("input",function(){if(isFinite(video.duration)&&video.duration>0)video.currentTime=(Number(seek.value)/1000)*video.duration});
-muteBtn.addEventListener("click",function(){video.muted=!video.muted;muteBtn.textContent=video.muted?"MUTED":"VOL";muteBtn.setAttribute("aria-label",video.muted?"Unmute video":"Mute video")});
-fullBtn.addEventListener("click",function(){if(document.fullscreenElement){if(document.exitFullscreen)document.exitFullscreen()}else if(player.requestFullscreen){player.requestFullscreen()}else if(video.webkitEnterFullscreen){video.webkitEnterFullscreen()}});
-player.addEventListener("contextmenu",function(e){e.preventDefault()});
 /* scroll reveals */
 var targets=[].slice.call(document.querySelectorAll(".rv,.rv-h,section"));
 [].forEach.call(document.querySelectorAll(".chaos .msg"),function(m,i){m.style.animationDelay=(0.05+i*0.04)+"s"});

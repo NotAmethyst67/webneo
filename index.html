@@ -155,6 +155,19 @@ h2.big{font-size:clamp(54px,9vw,120px);margin-bottom:36px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:34px}
 .two h4{font-size:34px;margin-bottom:10px}
 .two ul{margin:0;padding-left:20px}
+.tl-wrap{margin-top:34px;border-top:var(--b) solid var(--w);padding-top:28px}
+.tl-wrap h4{font-size:34px;margin-bottom:18px}
+.tl{position:relative;border-left:var(--b) solid var(--w);margin-left:10px;padding-left:26px;display:flex;flex-direction:column;gap:24px}
+.tl-item{position:relative;border:2px solid var(--w);padding:16px 18px;background:var(--k)}
+.tl-dot{position:absolute;left:-37px;top:20px;width:18px;height:18px;border:3px solid var(--w);background:var(--k)}
+.tl-item.latest .tl-dot{background:var(--w)}
+.tl-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.tl-ver{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.tag.pri{background:var(--w);color:var(--k);margin:0}
+.tag.dim{border-color:var(--g);color:var(--g);margin:0}
+.tl-date{color:var(--g);font-size:15px;font-weight:700;margin-left:auto}
+.tl-notes{margin:8px 0 0;padding-left:20px;font-size:16px;color:var(--w)}
+.tl-notes li{margin-bottom:4px}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .modal.open{display:flex;animation:fade .3s var(--e)}
@@ -302,7 +315,7 @@ Your browser does not support HTML video.
 <div><small>Package</small><b>com.rsachievers.neo</b></div>
 <div><small>Requires</small><b>Internet</b></div>
 <div><small>Developer</small><b>RS ACHIEVERS</b></div>
-<div><small>SHA-256</small><b style="font-size:13px;line-height:1.3;display:block">1d5ee4aa16cdebc685f121d8a582012ebf35954b369bf1a28cc214e5d3ce2c87</b></div>
+<div><small>SHA-256</small><b id="relSha" style="font-size:13px;line-height:1.3;display:block">12fab6039133443ba8d9b903aab2c8ebcf73ed1427b5c7aba988fc749df17ef3</b></div>
 </div>
 <div class="two">
 <div><h4>Note</h4><p>This is a beta build, so expect bugs. Report anything you find, bugs or feedback, in our beta WhatsApp group.</p></div>
@@ -310,6 +323,10 @@ Your browser does not support HTML video.
 </div>
 <a class="btn pri" id="dl" href="#" target="_blank" rel="noopener">Download NEO beta</a>
 <p class="err" id="dlnote" role="status" style="margin:14px 0 0"></p>
+<div class="tl-wrap" id="tlWrap" style="display:none">
+<h4>Version timeline</h4>
+<div class="tl" id="tlList"></div>
+</div>
 </div>
 
 </div>
@@ -378,15 +395,84 @@ var RELEASE_API="https://cucmpfsnopifnkllolsz.supabase.co/functions/v1/neo-relea
 var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1Y21wZnNub3BpZm5rbGxvbHN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0OTEwNDEsImV4cCI6MjEwNDA2NzA0MX0.mnTD3By6thAFSFUbcHqaqK_MUl5TuJNBKltDSwnQMeU";
 var SB_HDR={"apikey":SB_ANON,"Authorization":"Bearer "+SB_ANON};
 var latestApkId=null,dl=$("dl"),dlBusy=false;
-function loadRelease(){
- return fetch(RELEASE_API,{headers:SB_HDR}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
-  var rel=d&&d.release;if(!rel)return null;
-  if(rel.version)$("relVer").textContent=rel.version;
-  if(rel.build_number)$("relBuild").textContent=String(rel.build_number);
-  if(rel.apk){
-   latestApkId=rel.apk.id;
-   if(rel.apk.size_bytes)$("relSize").textContent=(rel.apk.size_bytes/(1024*1024)).toFixed(1)+" MB";
+function parseNotes(raw){
+ if(!raw)return["General improvements and bug fixes."];
+ var out=[],lines=String(raw).split(/\r?\n/);
+ for(var i=0;i<lines.length;i++){
+  var s=lines[i].trim();
+  if(!s||/^[-*_]{3,}$/.test(s))continue;
+  if(/full changelog/i.test(s)&&/github\.com/i.test(s))continue;
+  if(s.charAt(0)==="#"){
+   var h=s.replace(/^#+\s*/,"").trim();
+   if(!h||/^(what'?s new|highlights|release notes|changelog|neo v?\d)/i.test(h))continue;
+   s=h;
   }
+  s=s.replace(/^[-*•]\s+/,"").replace(/\*\*/g,"").replace(/`/g,"").trim();
+  if(s)out.push(s);
+ }
+ return out.length?out:["General improvements and bug fixes."];
+}
+function fmtDate(iso){
+ if(!iso)return"";
+ var d=new Date(iso);
+ if(isNaN(d.getTime()))return"";
+ return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+}
+function renderTimeline(list){
+ var wrap=$("tlWrap"),box=$("tlList");
+ if(!list||!list.length){wrap.style.display="none";return}
+ box.innerHTML="";
+ for(var i=0;i<list.length;i++){
+  var r=list[i];
+  var item=document.createElement("div");
+  item.className="tl-item"+(r.is_latest?" latest":"");
+  var dot=document.createElement("span");
+  dot.className="tl-dot";
+  item.appendChild(dot);
+  var top=document.createElement("div");
+  top.className="tl-top";
+  var ver=document.createElement("span");
+  ver.className="tl-ver";
+  ver.textContent="v"+(r.version||"1.0.0")+(r.build_number?" ("+r.build_number+")":"");
+  top.appendChild(ver);
+  var badge=document.createElement("span");
+  badge.className="tag "+(r.is_latest?"pri":"dim");
+  badge.textContent=r.is_latest?"LATEST":"PREVIOUS";
+  top.appendChild(badge);
+  var dt=fmtDate(r.published_at);
+  if(dt){
+   var ds=document.createElement("span");
+   ds.className="tl-date";
+   ds.textContent=dt;
+   top.appendChild(ds);
+  }
+  item.appendChild(top);
+  var ul=document.createElement("ul");
+  ul.className="tl-notes";
+  var pts=parseNotes(r.notes);
+  for(var j=0;j<pts.length;j++){
+   var li=document.createElement("li");
+   li.textContent=pts[j];
+   ul.appendChild(li);
+  }
+  item.appendChild(ul);
+  box.appendChild(item);
+ }
+ wrap.style.display="block";
+}
+function loadRelease(){
+ return fetch(RELEASE_API+"?action=all",{headers:SB_HDR}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
+  var rel=d&&d.latest;
+  if(rel){
+   if(rel.version){$("relVer").textContent=rel.version;dl.textContent="Download NEO v"+rel.version}
+   if(rel.build_number)$("relBuild").textContent=String(rel.build_number);
+   if(rel.apk){
+    latestApkId=rel.apk.id;
+    if(rel.apk.size_bytes)$("relSize").textContent=(rel.apk.size_bytes/(1024*1024)).toFixed(1)+" MB";
+    if(rel.apk.sha256)$("relSha").textContent=rel.apk.sha256;
+   }
+  }
+  if(d&&d.releases)renderTimeline(d.releases);
   return rel;
  });
 }

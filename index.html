@@ -152,6 +152,10 @@ h2.big{font-size:clamp(54px,9vw,120px);margin-bottom:36px}
 .tl-date{color:var(--g);font-size:15px;font-weight:700;margin-left:auto}
 .tl-notes{margin:8px 0 0;padding-left:20px;font-size:16px;color:var(--w)}
 .tl-notes li{margin-bottom:4px}
+.tl-dl{margin-top:12px;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--w);padding:6px 14px;font-size:14px;font-weight:700;color:var(--w);text-decoration:none;transition:background .2s var(--e),color .2s var(--e)}
+.tl-dl:hover{background:var(--w);color:var(--k)}
+.dl-stack{display:flex;flex-direction:column;gap:34px}
+.mark.appicon.x{background-image:var(--logo-x)}
 /* modal */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .modal.open{display:flex;animation:fade .3s var(--e)}
@@ -236,57 +240,107 @@ nav .wrap,footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,40px)}
 
 <section id="future"><div class="wrap">
 <h2 class="big rv-h">Plan</h2>
-<p class="futnote rv">NEO is for students today. Two more apps are planned to connect the whole school.</p>
+<p class="futnote rv">NEO and NeoX connect students and school staff today. NeoNect is planned next for parents.</p>
 <div class="fut rv">
 <div class="plan now"><span class="mark" role="img" aria-label="NEO"></span><h3>NEO</h3><p class="who">For students</p><p class="d">Exams, homework and notices on one screen.</p><span class="st">In beta now</span></div>
-<div class="plan"><span class="mark x" role="img" aria-label="NeoX"></span><h3>NeoX</h3><p class="who">For schools, teachers and staff</p><p class="d">Post notices, set homework and exams, and keep every class in sync.</p><span class="st">Planned</span></div>
+<div class="plan now"><span class="mark x" role="img" aria-label="NeoX"></span><h3>NeoX</h3><p class="who">For schools, teachers and staff</p><p class="d">Post notices, set homework and exams, and keep every class in sync.</p><span class="st">In beta now</span></div>
 <div class="plan"><span class="mark n" role="img" aria-label="NeoNect"></span><h3>NeoNect</h3><p class="who">For parents</p><p class="d">See what your child sees: exams, homework and school notices, without chasing the school.</p><span class="st">Planned</span></div>
 </div>
 </div></section>
 
 <section id="download"><div class="wrap">
 <h2 class="big rv-h">Download</h2>
-<div class="panel rv">
+<div class="dl-stack">
 
-<div class="lock" id="locked">
+<div class="panel rv">
+<div class="lock" id="lockedNeo">
 <span class="mark appicon" role="img" aria-label="NEO app icon"></span>
 <div>
 <h3>NEO</h3>
-<p>Less chaos. More clarity.</p>
-<button class="btn pri" id="open">Download NEO</button>
+<p>Less chaos. More clarity. Student beta build.</p>
+<button class="btn pri" id="openNeo">Download NEO</button>
 </div>
 </div>
-
-<div class="meta" id="meta">
+<div class="meta" id="metaNeo">
 <div class="head">
 <span class="mark appicon" role="img" aria-label="NEO app icon"></span>
 <div>
-<span class="tag">BETA</span><span class="tag">Tester build</span>
+<span class="tag">BETA</span><span class="tag">For students</span>
 <h3>NEO</h3>
 <p>Less chaos. More clarity.</p>
 </div>
 </div>
 <div class="facts">
-<div><small>Version</small><b id="relVer">1.0.0</b></div>
-<div><small>Version code</small><b id="relBuild">1</b></div>
+<div><small>Version</small><b id="neoVer">1.0.3</b></div>
+<div><small>Release tag</small><b id="neoTag">neo-v1.0.3</b></div>
 <div><small>Platform</small><b>Android</b></div>
-<div><small>File size</small><b id="relSize">63.8 MB</b></div>
+<div><small>File size</small><b id="neoSize">63.8 MB</b></div>
 <div><small>Min. OS</small><b>Android 7.0+</b></div>
 <div><small>Target OS</small><b>Android 16</b></div>
 <div><small>Package</small><b>com.rsachievers.neo</b></div>
 <div><small>Requires</small><b>Internet</b></div>
 <div><small>Developer</small><b>RS ACHIEVERS</b></div>
-<div><small>SHA-256</small><b id="relSha" style="font-size:13px;line-height:1.3;display:block">12fab6039133443ba8d9b903aab2c8ebcf73ed1427b5c7aba988fc749df17ef3</b></div>
+<div><small>SHA-256</small><b id="neoSha" style="font-size:13px;line-height:1.3;display:block">—</b></div>
 </div>
 <div class="two">
-<div><h4>Note</h4><p>This is a beta build, so expect bugs. Report anything you find, bugs or feedback, in our beta WhatsApp group.</p></div>
+<div><h4>Note</h4><p>This is the NEO student beta build, so expect bugs. Report anything you find in our beta WhatsApp group.</p></div>
 <div><h4>Before you install</h4><ul><li>Allow installs from this source</li><li>Don’t share this link</li></ul></div>
 </div>
-<a class="btn pri" id="dl" href="#" target="_blank" rel="noopener">Download NEO beta</a>
-<p class="err" id="dlnote" role="status" style="margin:14px 0 0"></p>
-<div class="tl-wrap" id="tlWrap" style="display:none">
-<h4>Version timeline</h4>
-<div class="tl" id="tlList"></div>
+<a class="btn pri" id="dlNeo" href="#" target="_blank" rel="noopener">Download NEO</a>
+<p class="err" id="dlnoteNeo" role="status" style="margin:14px 0 0"></p>
+<div class="tl-wrap" id="tlWrapNeo" style="display:none">
+<div class="tl-head-row">
+<h4>NEO releases</h4>
+<span class="tag dim" id="tlCountNeo"></span>
+</div>
+<div class="tl" id="tlListNeo"></div>
+</div>
+</div>
+</div>
+
+<div class="panel rv">
+<div class="lock" id="lockedNeox">
+<span class="mark appicon x" role="img" aria-label="NeoX app icon"></span>
+<div>
+<h3>NeoX</h3>
+<p>Post notices, homework &amp; manage campus. Staff beta build.</p>
+<button class="btn pri" id="openNeox">Download NeoX</button>
+</div>
+</div>
+<div class="meta" id="metaNeox">
+<div class="head">
+<span class="mark appicon x" role="img" aria-label="NeoX app icon"></span>
+<div>
+<span class="tag">BETA</span><span class="tag">For teachers &amp; staff</span>
+<h3>NeoX</h3>
+<p>Post notices, homework &amp; manage campus.</p>
+</div>
+</div>
+<div class="facts">
+<div><small>Version</small><b id="neoxVer">1.0.0</b></div>
+<div><small>Release tag</small><b id="neoxTag">neox-v1.0.0</b></div>
+<div><small>Platform</small><b>Android</b></div>
+<div><small>File size</small><b id="neoxSize">65.2 MB</b></div>
+<div><small>Min. OS</small><b>Android 7.0+</b></div>
+<div><small>Target OS</small><b>Android 16</b></div>
+<div><small>Package</small><b>com.rsachievers.neox</b></div>
+<div><small>Requires</small><b>Internet</b></div>
+<div><small>Developer</small><b>RS ACHIEVERS</b></div>
+<div><small>SHA-256</small><b id="neoxSha" style="font-size:13px;line-height:1.3;display:block">—</b></div>
+</div>
+<div class="two">
+<div><h4>Note</h4><p>This is the NeoX staff &amp; manager beta build. Sign in with your NEOX-ID or staff credentials.</p></div>
+<div><h4>Before you install</h4><ul><li>Allow installs from this source</li><li>Don’t share this link</li></ul></div>
+</div>
+<a class="btn pri" id="dlNeox" href="#" target="_blank" rel="noopener">Download NeoX</a>
+<p class="err" id="dlnoteNeox" role="status" style="margin:14px 0 0"></p>
+<div class="tl-wrap" id="tlWrapNeox" style="display:none">
+<div class="tl-head-row">
+<h4>NeoX releases</h4>
+<span class="tag dim" id="tlCountNeox"></span>
+</div>
+<div class="tl" id="tlListNeox"></div>
+</div>
 </div>
 </div>
 
@@ -298,7 +352,7 @@ nav .wrap,footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,40px)}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
 <div class="box" id="box">
 <h3 id="mt">Tester ID</h3>
-<div>Enter your ID to unlock the beta build.</div>
+<div id="msub">Enter your ID to unlock the beta build.</div>
 <input id="code" type="text" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXX-XXX" aria-label="Tester ID">
 <div class="err" id="err" role="alert"></div>
 <div class="btns"><button class="btn pri" id="go">Unlock</button><button class="btn" id="cancel">Cancel</button></div>
@@ -307,7 +361,10 @@ nav .wrap,footer .wrap{max-width:none;padding:0 clamp(16px,2.5vw,40px)}
 
 <script>
 (function(){
-var CODE="NEO-ABT";
+var CODES={neo:"NEO-ABT",neox:"NEO-STA"};
+var STORAGE_KEYS={neo:"neo-beta",neox:"neox-beta"};
+var LABELS={neo:"NEO",neox:"NeoX"};
+var pendingTarget="neo";
 var $=function(i){return document.getElementById(i)};
 document.documentElement.classList.add("js");
 var modal=$("modal"),code=$("code"),err=$("err");
@@ -322,18 +379,29 @@ if("IntersectionObserver" in window){
 var tick=false;function sweep(){tick=false;targets.forEach(function(t){if(!t.classList.contains("in")&&t.getBoundingClientRect().top<window.innerHeight*1.15)t.classList.add("in")})}
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sweep)}},{passive:true});
 window.addEventListener("load",sweep);sweep();
-/* beta gate */
-function unlock(){
- $("locked").style.display="none";$("meta").classList.add("show");
- [].forEach.call(document.querySelectorAll("#meta .facts div"),function(d,i){d.style.animation="pop .7s cubic-bezier(.2,.8,.2,1) "+(0.3+i*0.07)+"s backwards"});
+/* beta gates */
+function unlock(appKey){
+ var lockId=appKey==="neox"?"lockedNeox":"lockedNeo";
+ var metaId=appKey==="neox"?"metaNeox":"metaNeo";
+ $(lockId).style.display="none";
+ $(metaId).classList.add("show");
+ [].forEach.call(document.querySelectorAll("#"+metaId+" .facts div"),function(d,i){d.style.animation="pop .7s cubic-bezier(.2,.8,.2,1) "+(0.3+i*0.07)+"s backwards"});
 }
-try{if(sessionStorage.getItem("neo-beta")==="1")unlock()}catch(e){}
-function open(){modal.classList.add("open");err.textContent="";code.value="";code.focus()}
+try{
+ if(sessionStorage.getItem(STORAGE_KEYS.neo)==="1")unlock("neo");
+ if(sessionStorage.getItem(STORAGE_KEYS.neox)==="1")unlock("neox");
+}catch(e){}
+function open(appKey){
+ pendingTarget=appKey||"neo";
+ $("mt").textContent=pendingTarget==="neox"?"NeoX Staff ID":"NEO Tester ID";
+ $("msub").textContent="Enter your "+LABELS[pendingTarget]+" code to unlock the beta build.";
+ modal.classList.add("open");err.textContent="";code.value="";code.focus();
+}
 function close(){modal.classList.remove("open")}
 function check(){
- if(code.value.trim().toUpperCase()===CODE){
-  try{sessionStorage.setItem("neo-beta","1")}catch(e){}
-  close();unlock();$("download").scrollIntoView();
+ if(code.value.trim().toUpperCase()===CODES[pendingTarget]){
+  try{sessionStorage.setItem(STORAGE_KEYS[pendingTarget],"1")}catch(e){}
+  close();unlock(pendingTarget);$(pendingTarget==="neox"?"metaNeox":"metaNeo").scrollIntoView();
  }else{
   err.textContent="Wrong ID. Check the code and try again.";
   var b=$("box");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
@@ -343,7 +411,7 @@ function check(){
 var RELEASE_API="https://cucmpfsnopifnkllolsz.supabase.co/functions/v1/neo-releases";
 var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1Y21wZnNub3BpZm5rbGxvbHN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0OTEwNDEsImV4cCI6MjEwNDA2NzA0MX0.mnTD3By6thAFSFUbcHqaqK_MUl5TuJNBKltDSwnQMeU";
 var SB_HDR={"apikey":SB_ANON,"Authorization":"Bearer "+SB_ANON};
-var latestApkId=null,dl=$("dl"),dlBusy=false;
+var apkIds={neo:null,neox:null},dlBusy={neo:false,neox:false};
 function parseNotes(raw){
  if(!raw)return["General improvements and bug fixes."];
  var out=[],lines=String(raw).split(/\r?\n/);
@@ -353,7 +421,7 @@ function parseNotes(raw){
   if(/full changelog/i.test(s)&&/github\.com/i.test(s))continue;
   if(s.charAt(0)==="#"){
    var h=s.replace(/^#+\s*/,"").trim();
-   if(!h||/^(what'?s new|highlights|release notes|changelog|neo v?\d)/i.test(h))continue;
+   if(!h||/^(what'?s new|highlights|release notes|changelog|neox?\s+v?\d)/i.test(h))continue;
    s=h;
   }
   s=s.replace(/^[-*•]\s+/,"").replace(/\*\*/g,"").replace(/`/g,"").trim();
@@ -367,9 +435,11 @@ function fmtDate(iso){
  if(isNaN(d.getTime()))return"";
  return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 }
-function renderTimeline(list){
- var wrap=$("tlWrap"),box=$("tlList");
+function renderTimeline(list,appKey){
+ var cap=appKey==="neox"?"Neox":"Neo";
+ var wrap=$("tlWrap"+cap),box=$("tlList"+cap);
  if(!list||!list.length){wrap.style.display="none";return}
+ $("tlCount"+cap).textContent=list.length+" "+(list.length===1?"release":"releases");
  box.innerHTML="";
  for(var i=0;i<list.length;i++){
   var r=list[i];
@@ -382,12 +452,18 @@ function renderTimeline(list){
   top.className="tl-top";
   var ver=document.createElement("span");
   ver.className="tl-ver";
-  ver.textContent="v"+(r.version||"1.0.0")+(r.build_number?" ("+r.build_number+")":"");
+  ver.textContent=LABELS[appKey]+" v"+(r.version||(appKey==="neox"?"1.0.0":"1.0.3"));
   top.appendChild(ver);
   var badge=document.createElement("span");
   badge.className="tag "+(r.is_latest?"pri":"dim");
   badge.textContent=r.is_latest?"LATEST":"PREVIOUS";
   top.appendChild(badge);
+  if(r.tag_name){
+   var tbadge=document.createElement("span");
+   tbadge.className="tag dim";
+   tbadge.textContent=r.tag_name;
+   top.appendChild(tbadge);
+  }
   var dt=fmtDate(r.published_at);
   if(dt){
    var ds=document.createElement("span");
@@ -405,52 +481,68 @@ function renderTimeline(list){
    ul.appendChild(li);
   }
   item.appendChild(ul);
+  if(r.tag_name){
+   var link=document.createElement("a");
+   link.className="tl-dl";
+   link.href="https://github.com/NotAmethyst67/neosys/releases/tag/"+encodeURIComponent(r.tag_name);
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="View on GitHub";
+   item.appendChild(link);
+  }
   box.appendChild(item);
  }
  wrap.style.display="block";
 }
-function loadRelease(){
- return fetch(RELEASE_API+"?action=all",{headers:SB_HDR}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
+function loadRelease(appKey){
+ var p=appKey==="neox"?"neox":"neo";
+ var cap=appKey==="neox"?"Neox":"Neo";
+ return fetch(RELEASE_API+"?action=all&app="+p,{headers:SB_HDR}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
   var rel=d&&d.latest;
   if(rel){
-   if(rel.version){$("relVer").textContent=rel.version;dl.textContent="Download NEO v"+rel.version}
-   if(rel.build_number)$("relBuild").textContent=String(rel.build_number);
+   if(rel.version){
+    $(p+"Ver").textContent=rel.version;
+    $("dl"+cap).textContent="Download "+LABELS[appKey]+" v"+rel.version;
+   }
+   if(rel.tag_name)$(p+"Tag").textContent=rel.tag_name;
    if(rel.apk){
-    latestApkId=rel.apk.id;
-    if(rel.apk.size_bytes)$("relSize").textContent=(rel.apk.size_bytes/(1024*1024)).toFixed(1)+" MB";
-    if(rel.apk.sha256)$("relSha").textContent=rel.apk.sha256;
+    apkIds[appKey]=rel.apk.id;
+    if(rel.apk.size_bytes)$(p+"Size").textContent=(rel.apk.size_bytes/(1024*1024)).toFixed(1)+" MB";
+    if(rel.apk.sha256)$(p+"Sha").textContent=rel.apk.sha256;
    }
   }
-  if(d&&d.releases)renderTimeline(d.releases);
+  if(d&&d.releases)renderTimeline(d.releases,appKey);
   return rel;
  });
 }
-loadRelease().catch(function(){});
-function startDownload(){
- if(dlBusy)return;
- dlBusy=true;
- var orig=dl.textContent;
- dl.textContent="Preparing download...";
- $("dlnote").textContent="";
- var ensureId=latestApkId?Promise.resolve(latestApkId):loadRelease().then(function(rel){return rel&&rel.apk?rel.apk.id:null});
+loadRelease("neo").catch(function(){});
+loadRelease("neox").catch(function(){});
+function startDownload(appKey){
+ if(dlBusy[appKey])return;
+ dlBusy[appKey]=true;
+ var cap=appKey==="neox"?"Neox":"Neo";
+ var btn=$("dl"+cap),note=$("dlnote"+cap),orig=btn.textContent;
+ btn.textContent="Preparing download...";
+ note.textContent="";
+ var ensureId=apkIds[appKey]?Promise.resolve(apkIds[appKey]):loadRelease(appKey).then(function(rel){return rel&&rel.apk?rel.apk.id:null});
  ensureId.then(function(id){
   if(!id)throw new Error("No APK found in latest release");
-  return fetch(RELEASE_API+"?action=download&asset_id="+id,{headers:SB_HDR});
+  return fetch(RELEASE_API+"?action=download&asset_id="+id+"&app="+appKey,{headers:SB_HDR});
  }).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){
   if(!d||!d.download_url)throw new Error("Missing download URL");
   window.location.href=d.download_url;
  }).catch(function(){
-  $("dlnote").textContent="Could not fetch the release APK right now. Please try again.";
+  note.textContent="Could not fetch the release APK right now. Please try again.";
  }).finally(function(){
-  dlBusy=false;
-  dl.textContent=orig;
+  dlBusy[appKey]=false;
+  btn.textContent=orig;
  });
 }
-dl.addEventListener("click",function(e){
- e.preventDefault();
- startDownload();
-});
-$("open").onclick=open;$("cancel").onclick=close;$("go").onclick=check;
+$("dlNeo").addEventListener("click",function(e){e.preventDefault();startDownload("neo")});
+$("dlNeox").addEventListener("click",function(e){e.preventDefault();startDownload("neox")});
+$("openNeo").onclick=function(){open("neo")};
+$("openNeox").onclick=function(){open("neox")};
+$("cancel").onclick=close;$("go").onclick=check;
 code.addEventListener("keydown",function(e){if(e.key==="Enter")check()});
 code.addEventListener("input",function(e){
  var raw=code.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
